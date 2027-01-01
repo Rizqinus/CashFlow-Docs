@@ -8,6 +8,7 @@ interface NavbarProps {
   setShowProdukDropdown: (show: boolean) => void;
   onHomeClick: () => void;
   onAdminClick: () => void;
+  onLoginClick: () => void;
   isDark?: boolean;
   toggleTheme?: () => void;
   onToggleMobileMenu?: () => void;
@@ -21,6 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   setShowProdukDropdown,
   onHomeClick,
   onAdminClick,
+  onLoginClick,
   isDark = false,
   toggleTheme,
   onToggleMobileMenu,
@@ -81,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         <div className="navbar-right">
-          <button className="btn-login">Login</button>
+          <button className="btn-login" onClick={onLoginClick}>Login</button>
           <button className="btn-admin" onClick={onAdminClick}>Admin</button>
           
           <button 

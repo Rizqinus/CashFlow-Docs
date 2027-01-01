@@ -8,6 +8,7 @@ import { Sidebar } from './components/Sidebar';
 import { Footer } from './components/Footer';
 import { ArticleTemplate } from './components/ArticleTemplate';
 import Admin from './components/Admin';
+import Login from './components/Login';
 import { ArticleData } from './types/article';
 
 // Modular Pages
@@ -1176,6 +1177,7 @@ const articleDataMap: Record<string, ArticleData> = {
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('index');
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isLogin, setIsLogin] = useState(false);
   const [currentModule, setCurrentModule] = useState('CashFlow Online');
   const [searchQuery, setSearchQuery] = useState('');
   const [showProdukDropdown, setShowProdukDropdown] = useState(false);
@@ -1351,8 +1353,9 @@ export default function App() {
         setSearchQuery={setSearchQuery}
         showProdukDropdown={showProdukDropdown}
         setShowProdukDropdown={setShowProdukDropdown}
-        onHomeClick={() => { setIsAdmin(false); setCurrentModule('CashFlow Online'); setActiveTab('index'); setIsMobileMenuOpen(false); }}
-        onAdminClick={() => { setIsAdmin(true); setIsMobileMenuOpen(false); }}
+        onHomeClick={() => { setIsAdmin(false); setIsLogin(false); setCurrentModule('CashFlow Online'); setActiveTab('index'); setIsMobileMenuOpen(false); }}
+        onAdminClick={() => { setIsAdmin(true); setIsLogin(false); setIsMobileMenuOpen(false); }}
+        onLoginClick={() => { setIsLogin(true); setIsAdmin(false); setIsMobileMenuOpen(false); }}
         isDark={isDark}
         toggleTheme={toggleTheme}
         onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -1367,8 +1370,10 @@ export default function App() {
         />
       )}
 
-      {/* 2. MAIN LAYOUT (SIDEBAR + CONTENT + TOC) OR ADMIN */}
-      {isAdmin ? (
+      {/* 2. MAIN LAYOUT (SIDEBAR + CONTENT + TOC) OR ADMIN/LOGIN */}
+      {isLogin ? (
+        <Login onBack={() => setIsLogin(false)} onLoginSuccess={() => { setIsLogin(false); setIsAdmin(true); }} />
+      ) : isAdmin ? (
         <Admin initialArticles={Object.values(articleDataMap)} onExit={() => setIsAdmin(false)} />
       ) : (
       <div className="layout-body">
