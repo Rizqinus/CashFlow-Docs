@@ -1986,3 +1986,15 @@
   .login-title { font-size: 26px; }
   .login-meta { flex-direction: column; align-items: flex-start; }
 }
+
+@media (max-width: 768px) {
+  .admin-page { padding: 20px 16px; }
+  .admin-header { flex-direction: column; align-items: flex-start; }
+  .admin-toolbar { flex-direction: column; }
+  .admin-grid { grid-template-columns: 1fr; }
+  .admin-form { padding: 16px; }
+  .admin-form-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .admin-form-foot { flex-direction: column; gap: 10px; }
+  .admin-table { display: block; overflow-x: auto; white-space: nowrap; }
+  .admin-actions { flex-wrap: nowrap; }
+}
