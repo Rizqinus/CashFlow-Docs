@@ -32,7 +32,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             className={`sidebar-header-root ${currentModule === 'CashFlow Online' ? 'selected-root' : ''}`}
             onClick={() => handleSelectModule('CashFlow Online')}
           >
-            <span className="root-bullet">•</span> CashFlow Online
+            CashFlow Online
           </div>
 
           {/* 1. MEMULAI CASHFLOW ONLINE */}

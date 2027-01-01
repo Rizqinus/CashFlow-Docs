@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Sun, Moon, Menu, X } from 'lucide-react';
+import { Search, Sun, Moon, Menu, X, Link } from 'lucide-react';
 
 interface NavbarProps {
   searchQuery: string;
@@ -7,6 +7,7 @@ interface NavbarProps {
   showProdukDropdown: boolean;
   setShowProdukDropdown: (show: boolean) => void;
   onHomeClick: () => void;
+  onAdminClick: () => void;
   isDark?: boolean;
   toggleTheme?: () => void;
   onToggleMobileMenu?: () => void;
@@ -19,6 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   showProdukDropdown,
   setShowProdukDropdown,
   onHomeClick,
+  onAdminClick,
   isDark = false,
   toggleTheme,
   onToggleMobileMenu,
@@ -80,6 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         <div className="navbar-right">
           <button className="btn-login">Login</button>
+          <button className="btn-admin" onClick={onAdminClick}>Admin</button>
           
           <button 
             className="theme-toggle-btn" 

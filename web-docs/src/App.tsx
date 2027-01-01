@@ -7,6 +7,7 @@ import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { Footer } from './components/Footer';
 import { ArticleTemplate } from './components/ArticleTemplate';
+import Admin from './components/Admin';
 import { ArticleData } from './types/article';
 
 // Modular Pages
@@ -1174,6 +1175,7 @@ const articleDataMap: Record<string, ArticleData> = {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('index');
+  const [isAdmin, setIsAdmin] = useState(false);
   const [currentModule, setCurrentModule] = useState('CashFlow Online');
   const [searchQuery, setSearchQuery] = useState('');
   const [showProdukDropdown, setShowProdukDropdown] = useState(false);
@@ -1349,7 +1351,8 @@ export default function App() {
         setSearchQuery={setSearchQuery}
         showProdukDropdown={showProdukDropdown}
         setShowProdukDropdown={setShowProdukDropdown}
-        onHomeClick={() => { setCurrentModule('CashFlow Online'); setActiveTab('index'); setIsMobileMenuOpen(false); }}
+        onHomeClick={() => { setIsAdmin(false); setCurrentModule('CashFlow Online'); setActiveTab('index'); setIsMobileMenuOpen(false); }}
+        onAdminClick={() => { setIsAdmin(true); setIsMobileMenuOpen(false); }}
         isDark={isDark}
         toggleTheme={toggleTheme}
         onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -1364,7 +1367,10 @@ export default function App() {
         />
       )}
 
-      {/* 2. MAIN LAYOUT (SIDEBAR + CONTENT + TOC) */}
+      {/* 2. MAIN LAYOUT (SIDEBAR + CONTENT + TOC) OR ADMIN */}
+      {isAdmin ? (
+        <Admin initialArticles={Object.values(articleDataMap)} onExit={() => setIsAdmin(false)} />
+      ) : (
       <div className="layout-body">
         {/* SIDEBAR NAVIGATION */}
         <div className={`sidebar-wrapper ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
@@ -1472,6 +1478,7 @@ export default function App() {
           </aside>
         )}
       </div>
+      )}
 
       {/* 3. FOOTER */}
       <Footer />
